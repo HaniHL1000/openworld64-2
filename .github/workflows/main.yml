@@ -5,10 +5,22 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/dragonminded/libdragon:latest
+    env:
+      N64_INST: /opt/libdragon
     steps:
       - uses: actions/checkout@v4
-      - run: make
+      - name: Install toolchain
+        run: |
+          curl -L -o toolchain.deb https://github.com/DragonMinded/libdragon/releases/download/toolchain-continuous-prerelease/gcc-toolchain-mips64-x86_64.deb
+          sudo dpkg -i toolchain.deb
+          sudo chown -R $USER /opt/libdragon
+      - name: Build libdragon
+        run: |
+          git clone --depth 1 https://github.com/DragonMinded/libdragon.git /tmp/libdragon
+          cd /tmp/libdragon
+          make -j4 install tools-install
+      - name: Build ROM
+        run: make
       - uses: actions/upload-artifact@v4
         with:
           name: openworld-rom
