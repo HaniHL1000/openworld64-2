@@ -16,7 +16,7 @@ jobs:
           sudo chown -R $USER /opt/libdragon
       - name: Build libdragon
         run: |
-          git clone --depth 1 https://github.com/DragonMinded/libdragon.git /tmp/libdragon
+          git clone --depth 1 -b preview https://github.com/DragonMinded/libdragon.git /tmp/libdragon
           cd /tmp/libdragon
           make -j4 install tools-install
       - name: Build ROM
